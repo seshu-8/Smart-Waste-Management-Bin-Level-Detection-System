@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "author": "Smart Waste Management Project",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -120, "left": 40, "attrs": {} },
+    { "type": "wokwi-lcd1602", "id": "lcd1", "top": -140, "left": 220, "attrs": { "pins": "i2c" } },
+    { "type": "wokwi-buzzer", "id": "buzzer1", "top": 140, "left": -40, "attrs": {} },
+    { "type": "wokwi-led", "id": "led_green", "top": 140, "left": 40, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led_yellow", "top": 140, "left": 100, "attrs": { "color": "yellow" } },
+    { "type": "wokwi-led", "id": "led_red", "top": 140, "left": 160, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r_green", "top": 180, "left": 40, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_yellow", "top": 180, "left": 100, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_red", "top": 180, "left": 160, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r_div1", "top": -60, "left": 40, "attrs": { "value": "1000" } },
+    { "type": "wokwi-resistor", "id": "r_div2", "top": -40, "left": 60, "attrs": { "value": "2000" } }
+  ],
+  "connections": [
+    [ "esp:5", "ultrasonic1:TRIG", "green", [] ],
+    [ "ultrasonic1:ECHO", "r_div1:1", "yellow", [] ],
+    [ "r_div1:2", "esp:18", "yellow", [] ],
+    [ "r_div1:2", "r_div2:1", "yellow", [] ],
+    [ "r_div2:2", "esp:GND.1", "black", [] ],
+
+    [ "ultrasonic1:VCC", "esp:5V", "red", [] ],
+    [ "ultrasonic1:GND", "esp:GND.2", "black", [] ],
+
+    [ "esp:19", "buzzer1:1", "green", [] ],
+    [ "buzzer1:2", "esp:GND.3", "black", [] ],
+
+    [ "esp:25", "r_green:1", "green", [] ],
+    [ "r_green:2", "led_green:A", "green", [] ],
+    [ "led_green:C", "esp:GND.4", "black", [] ],
+
+    [ "esp:26", "r_yellow:1", "yellow", [] ],
+    [ "r_yellow:2", "led_yellow:A", "yellow", [] ],
+    [ "led_yellow:C", "esp:GND.5", "black", [] ],
+
+    [ "esp:27", "r_red:1", "red", [] ],
+    [ "r_red:2", "led_red:A", "red", [] ],
+    [ "led_red:C", "esp:GND.6", "black", [] ],
+
+    [ "esp:21", "lcd1:SDA", "blue", [] ],
+    [ "esp:22", "lcd1:SCL", "orange", [] ],
+    [ "lcd1:VCC", "esp:5V", "red", [] ],
+    [ "lcd1:GND", "esp:GND.7", "black", [] ]
+  ],
+  "dependencies": {}
+}
