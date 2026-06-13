@@ -56,7 +56,7 @@ Ultrasonic Sensor → ESP32 → Fill % Calculation → Cloud Dashboard → Alert
 
 ```
 Smart-Waste-Management-Bin-Level-Detection-System/
-├── arduino_code/          # ESP32 firmware (.ino)
+├── arduino_code/          # sketch (.ino)
 ├── python_simulation/      # Sensor sim, fill calc, alerts, logging, uploader
 ├── dashboard/              # Chart generator + ThingSpeak setup docs
 ├── data/                   # CSV sensor logs (generated)
